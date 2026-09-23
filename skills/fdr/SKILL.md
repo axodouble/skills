@@ -1,6 +1,6 @@
 ---
-name: "fdr"
-description: "Keep track of features as Feature Decision Records (FDRs) \u2014 one structured document per feature capturing behavior, design decisions, and rationale. Replaces the older agent-docs/features/ system."
+name: fdr
+description: "Use when a feature is designed, built, changed, or removed — record or update its Feature Decision Record, or consult how a feature works and why. Triggers: feature behavior, design rationale, permission gating, feature docs, mentions of FDRs or docs/fdr. Cross-cutting architecture choices belong to the adr skill; auditing FDRs belongs to fdr-review."
 ---
 
 # Feature Decision Records (FDRs)
@@ -15,7 +15,7 @@ An FDR is a single source of truth for one feature. It answers:
 - **Why** is it built this way? (the design decisions, with rationale)
 - **Where** does it fit? (related ADRs, related FDRs, permissions that gate it)
 
-FDRs sit alongside [ADRs](../adr/INDEX.md). The split:
+FDRs sit alongside ADRs (`docs/adr/`). The split:
 
 - **ADRs** are about **architectural decisions** — cross-cutting choices like "protobuf-first public API" or "per-user encryption keys". Often immutable once decided.
 - **FDRs** are about **features** — what they do and the design decisions specific to that feature. Updated as the feature evolves.
@@ -24,12 +24,12 @@ A single feature may cite several ADRs; a single ADR may underpin several FDRs. 
 
 ## What an FDR Is NOT
 
-- **NOT** a code walkthrough. No function signatures, no proto field tags, no API schema dumps, no KV key patterns, no NATS subject formats.
+- **NOT** a code walkthrough. No function signatures, no schema or wire-format dumps, no storage key patterns.
 - **NOT** a file index. No "Key Files" tables.
 - **NOT** an implementation guide. Agents can `grep` for those things.
-- **NOT** a changelog. Old design decisions that have been superseded should be rewritten, not appended. The FDR describes the feature *today*.
+- **NOT** a changelog. Superseded design decisions get rewritten, not appended. The FDR describes the feature *today*.
 
-If you're writing proto definitions, ConnectRPC handler details, or Go/TypeScript code in an FDR, you're going too deep. Stop and pull back to behavior + rationale.
+If you find yourself writing schema definitions, handler internals, or code in an FDR, you're going too deep. Stop and pull back to behavior + rationale.
 
 ## Directory Structure
 
@@ -40,6 +40,8 @@ docs/fdr/
 ├── FDR-002-replies-and-threads.md
 └── ...
 ```
+
+If `docs/fdr/` does not exist yet, create it with an `INDEX.md` carrying the TOC header below before writing the first FDR.
 
 ## File Naming
 
@@ -109,11 +111,12 @@ nothing to say.
 ### Creating a new FDR
 
 1. Read `docs/fdr/INDEX.md` to determine the next available number
-2. Use the template above; fill in every required section
-3. Set **Last reviewed** to today's date
-4. Add the new entry to `docs/fdr/INDEX.md`
-5. Cross-reference: if the FDR cites an ADR, the ADR doesn't need to be updated — citations flow one direction (FDR → ADR)
-6. **Sibling check**: for each ADR you cite, skim other FDRs that already cite the same ADR. They're likely related to yours and worth listing in your `Related → FDRs` line.
+2. Confirm the slug, number, and scope with the user before writing
+3. Use the template above; fill in every required section
+4. Set **Last reviewed** to today's date
+5. Add the new entry to `docs/fdr/INDEX.md`
+6. Cross-reference: if the FDR cites an ADR, the ADR doesn't need updating — citations flow one direction (FDR → ADR)
+7. **Sibling check**: for each ADR you cite, skim other FDRs that already cite it. They're likely related to yours and worth listing in your `Related → FDRs` line.
 
 ### Updating an FDR
 
@@ -133,59 +136,13 @@ When a feature is removed:
 
 - **Behavior section: bullet points, short paragraphs.** No code blocks. Describe what users see and experience.
 - **Design Decisions: numbered, with explicit Why + Tradeoff.** Each entry should be defensible to a future maintainer who didn't live through the original conversation.
-- **Mention permission strings** (e.g., `message.react`) — they're part of the feature design. But don't describe *how* permission checks are implemented.
+- **Mention permission strings** — they're part of the feature design. But don't describe *how* permission checks are implemented.
 - **Cite ADRs by number** when a design decision is downstream of an architectural choice. Don't restate the ADR; just point to it.
 - **Omit sections that don't add value.** A simple feature might just need Overview + Behavior + Permissions. Don't pad.
 
-## How To Run
+## Auditing
 
-### Mode 1: Audit All FDRs (default)
-
-When invoked without arguments, audit every FDR in `docs/fdr/` against the codebase.
-
-### Mode 2: Audit One FDR
-
-When invoked with a slug (e.g., `/fdr reactions`), audit only that FDR.
-
-### Mode 3: Create a New FDR
-
-When invoked with `new <feature-slug>` (e.g., `/fdr new voice-calls`), research the feature and draft a new FDR. Always ask the user to confirm the slug, number, and scope before writing.
-
-## Audit Process
-
-For each FDR being audited, launch a dedicated Explore subagent that:
-
-1. **Reads the FDR** in full
-2. **Verifies each claim** against the codebase:
-   - Permission names — do the constants exist in `cli/internal/core/permission.go`?
-   - Behavioral claims — does the code actually work this way?
-   - Design Decisions — are the stated rationales still accurate? Has the implementation drifted?
-   - Related ADRs/FDRs — do the cited records still exist and still apply?
-3. **Returns a structured report** with:
-   - **Verified**: claims confirmed by code
-   - **Discrepancies**: claims that contradict the code
-   - **Stale claims**: behaviors or decisions that no longer apply
-   - **Missing**: significant user-facing behavior the FDR doesn't mention
-
-Run audits in parallel via the Agent tool when auditing multiple FDRs.
-
-## After Auditing
-
-1. Present a summary: which FDRs are clean, which need updates
-2. For each discrepancy, propose a concrete edit
-3. Only apply updates with user approval — don't silently rewrite
-4. If new docs were added or titles changed, update `docs/fdr/INDEX.md`
-
-## Verification Checklist
-
-When auditing or creating an FDR, verify:
-
-- [ ] All permission strings exist in `cli/internal/core/permission.go`
-- [ ] Permission strings use hyphens, not underscores
-- [ ] User-facing behaviors match the code
-- [ ] Design Decisions still reflect the current implementation
-- [ ] Cited ADRs / FDRs exist and are relevant
-- [ ] `INDEX.md` lists this FDR with the correct title
+To verify FDRs against the codebase — behavior drift, dead references, renamed permissions — use the `fdr-review` skill.
 
 ## TOC Format (in INDEX.md)
 
