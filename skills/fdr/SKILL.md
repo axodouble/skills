@@ -15,6 +15,10 @@ An FDR is a single source of truth for one feature. It answers:
 - **Why** is it built this way? (the design decisions, with rationale)
 - **Where** does it fit? (related ADRs, related FDRs, permissions that gate it)
 
+## Alongside superpowers
+
+Feature decisions land mid-flow: `superpowers:brainstorming` gets one accepted; a subagent that departs from the plan has made one. Create or update the FDR the moment it lands, then continue. Before designing in an area — and when briefing a subagent into it — read `docs/fdr/INDEX.md` and the records it names: current FDRs constrain the redesign and carry the *why* that code can't.
+
 FDRs sit alongside ADRs (`docs/adr/`). The split:
 
 - **ADRs** are about **architectural decisions** — cross-cutting choices like "protobuf-first public API" or "per-user encryption keys". Often immutable once decided.

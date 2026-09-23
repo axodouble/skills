@@ -45,6 +45,25 @@ of them.
 | `fdr` | Record features as Feature Decision Records in `docs/fdr/`. |
 | `fdr-review` | Audit every FDR against the codebase; proposes fixes. |
 
+## Use alongside superpowers
+
+These skills pair with [superpowers](https://github.com/obra/superpowers), a
+process pack that carries work from idea to merged branch: brainstorming →
+writing-plans → executing (often via subagents) → finishing. Superpowers
+governs *how the work is done*; this pack preserves *why the codebase ends up
+shaped the way it is*, so every fresh agent and dispatched subagent inherits
+the reasoning instead of re-deciding it.
+
+- Each superpowers phase reads the record log before designing and writes the
+  decisions it makes — the `decision-records` skill carries the phase map.
+- Subagent briefs ride with the relevant ADRs/FDRs: the *why*, not only the
+  *what*.
+- Records commit together with the work they describe; the review skills audit
+  at the points drift is born (end of a plan run, after a large merge).
+
+The phase map names superpowers skills but applies to any agent workflow with
+the same shapes: brainstorm, plan, execute, finish.
+
 ## Make the logging always-on
 
 Skill descriptions fire on relevance. To make decision logging *automatic* in

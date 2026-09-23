@@ -7,6 +7,10 @@ description: "Use when any architecture or technical decision is made, proposed,
 
 Manage architectural decisions as structured markdown documents in `docs/adr/`.
 
+## Alongside superpowers
+
+Decisions land mid-flow: `superpowers:brainstorming` gets one accepted, an execution task uncovers one. Write the ADR the moment the choice is accepted, then continue the task. Before designing in an area — and before briefing a subagent into it — read `docs/adr/INDEX.md` and the records it names: accepted ADRs are constraints on the options, and they carry the *why* the next agent inherits.
+
 ## Directory Structure
 
 ```

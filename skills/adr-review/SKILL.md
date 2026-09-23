@@ -1,6 +1,6 @@
 ---
 name: adr-review
-description: "Use when the user asks for an ADR review, ADR audit, stale ADR check, or architecture decision consistency check, or wants ADRs verified against the current codebase, feature/design records, architecture docs, glossary, or public API state. Audits all of docs/adr for implementation drift, contradictions, stale or superseded decisions, weak rationale, and missing cross-references. Feature-record audits belong to the fdr-review skill."
+description: "Use when the user asks for an ADR review, ADR audit, stale ADR check, or architecture decision consistency check, when a superpowers plan run or large merge may have left decisions unrecorded, or when ADRs need verifying against the current codebase, feature/design records, architecture docs, glossary, or public API state. Audits all of docs/adr for implementation drift, contradictions, stale or superseded decisions, weak rationale, and missing cross-references. Feature-record audits belong to the fdr-review skill."
 ---
 
 # ADR Review
@@ -14,6 +14,7 @@ Review ADRs as architectural records that must remain useful to future maintaine
 - Read individual ADR files according to the full-audit plan; read related ADRs together when they form a decision chain.
 - Report findings and concrete proposed edits; apply edits only when the user asks.
 - Use current code and docs as evidence. A newer preference alone does not make an ADR stale — report the contradiction, missing supersession, or drift it reveals.
+- Run the review at the points drift is born, not only on request: the end of a superpowers plan run or after a large merge, where a decision may have been made in the flow and never written down.
 - If editing is requested, also follow the `adr` skill's update/supersede workflow.
 
 ## Full ADR Audit

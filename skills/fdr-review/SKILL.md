@@ -1,6 +1,6 @@
 ---
 name: fdr-review
-description: "Use when the user asks for an FDR review, feature audit, stale feature-doc check, or feature/design-record consistency check, or wants Feature Decision Records verified against the current codebase, permissions, architecture docs, or ADRs."
+description: "Use when the user asks for an FDR review, feature audit, stale feature-doc check, or feature/design-record consistency check, when a superpowers plan run or large merge may have left feature code undocumented, or when Feature Decision Records need verifying against the current codebase, permissions, architecture docs, or ADRs."
 ---
 
 # FDR Review
@@ -13,6 +13,7 @@ Review Feature Decision Records so each one describes its feature *today*: behav
 - Read `docs/fdr/` files according to the audit plan; read related FDRs together when they describe one feature area.
 - Where code and FDR disagree, report the direction of the drift (stale record vs. code that departed from the recorded design) — do not silently pick a winner.
 - Use current code and docs as evidence, not newer preferences.
+- Run the audit at the points drift is born, not only on request: the end of a superpowers plan run or after a large merge, where implementation may have departed from the recorded design.
 
 ## Evidence Sources
 
