@@ -1,6 +1,7 @@
 # ADR-001: Pair the decision-record pack with superpowers process skills
 
 **Date:** 2026-09-23
+**Author:** jasper
 **Status:** Accepted
 
 ## Context

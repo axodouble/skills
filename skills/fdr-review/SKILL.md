@@ -71,4 +71,4 @@ Keep the report concise. For large audits, lead with a summary table (FDR, categ
 
 ## Applying Fixes
 
-Only when the user asks, then follow the `fdr` skill's update/retire workflow: rewrite the affected sections so the FDR describes the feature today, bump **Last reviewed**, and sync `docs/fdr/INDEX.md`. Finish with targeted verification — markdown link check, plus grep that removed permission strings and dead references are gone.
+Only when the user asks, then follow the `fdr` skill's update/retire workflow: rewrite the affected sections so the FDR describes the feature today, bump **Last reviewed** (date and reviewing human), and sync `docs/fdr/INDEX.md`. Finish with targeted verification — markdown link check, plus grep that removed permission strings and dead references are gone.

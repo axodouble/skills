@@ -62,7 +62,8 @@ FDR-{NNN}-{kebab-case-slug}.md
 # FDR-{NNN}: {Feature Name}
 
 **Status:** Active
-**Last reviewed:** {YYYY-MM-DD}
+**Author:** {Name}
+**Last reviewed:** {YYYY-MM-DD} — {Reviewer}
 
 ## Overview
 
@@ -105,6 +106,10 @@ nothing to say.
 - **Experimental** — feature is in the codebase but unstable
 - **Retired** — feature was removed but the FDR is kept to document the prior design (rare; usually we delete instead)
 
+### Author and reviewer
+
+**Author** is the human who created the FDR — never the agent typing it. Read the name from `git config user.name`; ask the user once per session if it is unset or looks like a bot. Set it at creation and never edit it afterwards. **Last reviewed** carries who verified the record lately: bump it to today's date and the reviewing human on every update. Current ownership is read from Last reviewed (and git), not from Author. Applies to new records only — do not backfill existing FDRs.
+
 ## Workflow
 
 ### Before doing anything
@@ -117,7 +122,7 @@ nothing to say.
 1. Read `docs/fdr/INDEX.md` to determine the next available number
 2. Confirm the slug, number, and scope with the user before writing
 3. Use the template above; fill in every required section
-4. Set **Last reviewed** to today's date
+4. Set **Author** and **Last reviewed** per the "Author and reviewer" section
 5. Add the new entry to `docs/fdr/INDEX.md`
 6. Cross-reference: if the FDR cites an ADR, the ADR doesn't need updating — citations flow one direction (FDR → ADR)
 7. **Sibling check**: for each ADR you cite, skim other FDRs that already cite it. They're likely related to yours and worth listing in your `Related → FDRs` line.
@@ -126,7 +131,7 @@ nothing to say.
 
 1. Read the FDR
 2. Make targeted edits. Don't append "Update: ..." notes — rewrite the affected section so the doc describes the feature *today*.
-3. Bump **Last reviewed** to today's date
+3. Bump **Last reviewed** to today's date and the reviewing human
 4. If the title changed, update `docs/fdr/INDEX.md`
 
 ### Retiring an FDR
@@ -151,7 +156,7 @@ To verify FDRs against the codebase — behavior drift, dead references, renamed
 ## TOC Format (in INDEX.md)
 
 ```markdown
-| # | Feature | Status | Last reviewed |
-|---|---------|--------|---------------|
-| [FDR-001](FDR-001-slug.md) | Title of the feature | Active | 2026-05-19 |
+| # | Feature | Status | Author | Last reviewed |
+|---|---------|--------|--------|---------------|
+| [FDR-001](FDR-001-slug.md) | Title of the feature | Active | jasper | 2026-05-19 |
 ```

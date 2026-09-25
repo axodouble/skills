@@ -65,6 +65,7 @@ ADR-{NNN}-{kebab-case-slug}.md
 # ADR-{NNN}: {Title}
 
 **Date:** {YYYY-MM-DD}
+**Author:** {Name}
 **Status:** Accepted
 
 ## Context
@@ -87,12 +88,16 @@ What becomes easier or more difficult to do because of this change?
 - **Deprecated** — no longer encouraged, no replacement recorded
 - **Superseded by ADR-{NNN}** — replaced; the newer ADR explains what changed
 
+### Author
+
+The human accountable for the decision — never the agent typing the record. Read the name from `git config user.name`; ask the user once per session if it is unset or looks like a bot. Set it at creation and never edit it afterwards: later status changes are attributed by git history and by the superseding ADR's own author. Applies to new records only — do not backfill existing ADRs.
+
 ## TOC Format (in INDEX.md)
 
 Each entry in the TOC should be a markdown table row:
 
 ```markdown
-| # | Decision | Status | Date |
-|---|----------|--------|------|
-| [ADR-001](ADR-001-slug.md) | Title of the decision | Accepted | 2026-03-01 |
+| # | Decision | Status | Author | Date |
+|---|----------|--------|--------|------|
+| [ADR-001](ADR-001-slug.md) | Title of the decision | Accepted | jasper | 2026-03-01 |
 ```
