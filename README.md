@@ -1,9 +1,11 @@
 # Agent Skills
 
 Decision-record skills for agentic development: every lasting choice gets
-logged where future agents and humans can read it. Each skill is packaged as
-a directory containing a `SKILL.md` file and can be installed with Vercel's
-`skills` CLI.
+logged where future agents and humans can read it. The pack also carries
+`issue-driven-development`, which turns planned work into issues and
+milestones on Gitea and Forgejo repos and drives each task through
+branch → PR → merge. Each skill is packaged as a directory containing a
+`SKILL.md` file and can be installed with Vercel's `skills` CLI.
 
 ## Install
 
@@ -44,6 +46,7 @@ of them.
 | `adr-review` | Audit every ADR against code and docs; proposes fixes. |
 | `fdr` | Record features as Feature Decision Records in `docs/fdr/`. |
 | `fdr-review` | Audit every FDR against the codebase; proposes fixes. |
+| `issue-driven-development` | Turn planned work into issues and milestones on Gitea/Forgejo, then drive each through branch → PR → merge. |
 
 ## Use alongside superpowers
 
@@ -82,6 +85,25 @@ Keep the block to one sentence: it rides in every prompt, so it only has to
 name the leading word (`decision-records`) — the skill itself carries the
 rules.
 
+## Make the issue workflow always-on
+
+`issue-driven-development` is opt-in per repository: it only runs when the
+skill is vendored under the repo's `.agent/skills/` directory *and* an
+issue-capable MCP server (Gitea or Forgejo) is connected. To make it fire on
+every task rather than when someone remembers, add this block to the repo's
+`AGENTS.md` / `CLAUDE.md`:
+
+```markdown
+## Issue-driven development
+
+Every non-trivial task follows the `issue-driven-development` skill: planned
+work becomes issues and milestones (confirmed once per batch), and each issue
+is worked on a branch and merged through a PR that closes it.
+```
+
+Without an issue MCP the skill notifies once and falls back to the plain git
+flow; without the vendored skill in `.agent/skills/` it stays silent.
+
 ## Repository Layout
 
 The `skills` CLI discovers skills from `skills/<name>/SKILL.md`:
@@ -98,6 +120,8 @@ skills/
   fdr/
     SKILL.md
   fdr-review/
+    SKILL.md
+  issue-driven-development/
     SKILL.md
 ```
 
