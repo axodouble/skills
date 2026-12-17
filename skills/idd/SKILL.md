@@ -1,5 +1,5 @@
 ---
-name: issue-driven-development
+name: idd
 description: "Use for all non-trivial work on Gitea or Forgejo repos where this skill is vendored under the repo's `.agent/skills/` directory and an issue-capable MCP server is present: turn planned work into issues and milestones, then drive each task through branch → PR → merge so the tracker alone can reconstruct the application's shape. Fires on features, fixes, refactors, and migrations — anything beyond a one-line change. Without an issue MCP, notify once and run the plain git flow instead."
 ---
 
